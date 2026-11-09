@@ -208,6 +208,22 @@
         },
         {
           "tipo": "subtitulo",
+          "texto": "O que os 147 produtos da rede mostram"
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "A nota varia menos do que parece. Entre os 147 produtos dos nossos comparativos, a mediana é 4,6 e 108 têm nota 4,5 ou mais. Só 2 ficam abaixo de 4,0. Com tanta nota alta, ela separa pouco um produto do outro, e a diferença real costuma estar no contra, no preço e em quantas pessoas avaliaram."
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "O volume muda o peso da nota. 32 dos 147 produtos têm menos de 100 avaliações e 64 têm mais de mil. A única nota 5,0 de todos eles é de uma balança de café com 36 avaliações. Entre os 44 produtos com nota 4,8 ou mais, 18 têm mais de mil avaliações e 6 têm menos de 100."
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "Um detalhe que contraria a intuição: os produtos com menos de 100 avaliações têm nota média um pouco menor (4,47) que os com mais de mil (4,62). Pouca avaliação, portanto, não quer dizer nota inflada. Quer dizer nota incerta: uma ou duas avaliações a mais ou a menos mudam o resultado."
+        },
+        {
+          "tipo": "subtitulo",
           "texto": "Leia pelo menos 3 avaliações de cada extremo"
         },
         {
@@ -244,10 +260,21 @@
           "nome": "Casa Prática",
           "url": "https://casapratica.dicasinteligentes.com",
           "cor": "#0f6e56",
-          "descricao": "Todo produto tem nota, avaliações e o defeito real lado a lado."
+          "descricao": "Todo produto tem nota, avaliações e o ponto fraco lado a lado."
         }
       ],
-      "imagem": "/images/blog/nota-5-estrelas-nao-significa-nada-sozinha.jpg"
+      "imagem": "/images/blog/nota-5-estrelas-nao-significa-nada-sozinha.jpg",
+      "faq": [
+        {
+          "pergunta": "Qual nota é boa de verdade?",
+          "resposta": "Nos produtos que comparamos, a mediana é 4,6 e só 2 de 147 ficam abaixo de 4,0. Como quase tudo tem nota alta, a nota sozinha ajuda pouco. Olhe junto o número de avaliações e o contra."
+        },
+        {
+          "pergunta": "Nota 5,0 é sempre suspeita?",
+          "resposta": "Não é sempre, mas pesa pouco quando vem de poucas avaliações. A única nota 5,0 entre os 147 produtos tem 36 avaliações. Vale conferir se existem avaliações de 3 e 4 estrelas no meio e o que elas dizem."
+        }
+      ],
+      "dataAtualizacao": "2026-11-08"
     },
     {
       "slug": "cupom-e-desconto-quando-e-vantagem-real",
@@ -424,6 +451,18 @@
         },
         {
           "tipo": "subtitulo",
+          "texto": "O que a lei diz sobre entrega no preço"
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "O Decreto 7.962/2013, que regulamenta o Código de Defesa do Consumidor no comércio eletrônico, manda o site de venda informar, em local de destaque e de fácil visualização, a \"discriminação, no preço, de quaisquer despesas adicionais ou acessórias, tais como as de entrega ou seguros\" (art. 2º, inciso IV). O próprio Código (art. 31) exige que a oferta traga informações corretas, claras, precisas e ostensivas, entre elas o preço."
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "Nenhum dos dois textos define o que é \"frete grátis\". O que eles pedem é transparência: a despesa de entrega precisa estar identificada na oferta, para você enxergar quanto está pagando por ela."
+        },
+        {
+          "tipo": "subtitulo",
           "texto": "Assinatura de frete grátis muda a conta"
         },
         {
@@ -437,10 +476,29 @@
         {
           "tipo": "paragrafo",
           "texto": "Produto importado com frete grátis costuma ter o custo do transporte internacional embutido de um jeito ainda mais difícil de perceber, porque envolve impostos e prazos que mudam a comparação com o produto nacional. Compare sempre o preço final que você vai pagar de fato, incluindo taxa de importação quando existir, não só o preço anunciado."
+        },
+        {
+          "tipo": "subtitulo",
+          "texto": "Fontes"
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "Decreto 7.962/2013 (art. 2º) e Código de Defesa do Consumidor, Lei 8.078/1990 (art. 31), textos publicados no site do Planalto, lidos em 08/11/2026. Isto é informação geral, não aconselhamento jurídico."
         }
       ],
       "sitesRelacionados": [],
-      "imagem": "/images/blog/frete-gratis-existe-de-verdade.jpg"
+      "imagem": "/images/blog/frete-gratis-existe-de-verdade.jpg",
+      "faq": [
+        {
+          "pergunta": "Frete grátis é proibido ou irregular?",
+          "resposta": "Não. A regra não proíbe frete grátis. Ela pede que as despesas de entrega sejam informadas de forma clara na oferta. Os textos que consultamos não definem o que é frete grátis."
+        },
+        {
+          "pergunta": "Como comparar o preço de duas lojas?",
+          "resposta": "Compare o valor final entregue no seu CEP, com frete e taxas, e não o preço do produto isolado."
+        }
+      ],
+      "dataAtualizacao": "2026-11-08"
     },
     {
       "slug": "o-que-checar-antes-de-comprar-pensando-na-troca",
@@ -522,11 +580,23 @@
         {
           "tipo": "lista",
           "itens": [
-            "Hashtag ou aviso de \"publi\", \"parceria paga\" ou \"ad\" (nem sempre em destaque, às vezes escondido no meio da legenda)",
+            "Aviso de publicidade, como #publi, #publicidade ou o selo \"parceria paga\" da própria plataforma (nem sempre em destaque, às vezes escondido no meio da legenda)",
             "Link de afiliado ou cupom exclusivo com o nome do influenciador no código",
             "Elogio genérico, sem nenhum contra mencionado, em um vídeo ou post inteiro sobre um produto só",
             "O mesmo produto sendo divulgado por vários influenciadores diferentes na mesma semana, com discurso muito parecido"
           ]
+        },
+        {
+          "tipo": "subtitulo",
+          "texto": "O que as regras dizem"
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "O Código de Defesa do Consumidor (art. 36) diz que a publicidade deve ser veiculada de tal forma que o consumidor, \"fácil e imediatamente\", a identifique como tal. O Código do CONAR, entidade de autorregulação do mercado publicitário (que não é lei, ao contrário do CDC), tem regra parecida no art. 28: o anúncio deve ser claramente distinguido como tal, seja qual for a forma ou o meio."
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "O Guia de Marketing e Publicidade por Influenciadores Digitais do CONAR (edição 2026) indica as expressões #publi e #publicidade, além das funções da própria plataforma, como \"parceria paga\". Pede que a identificação seja imediata e visível, de preferência na primeira tela, sem exigir clique em \"mais conteúdo\". O guia também avisa que termos em inglês, como #ad, podem não ser considerados compreensíveis e devem ser avaliados com cautela."
         },
         {
           "tipo": "subtitulo",
@@ -542,7 +612,7 @@
         },
         {
           "tipo": "paragrafo",
-          "texto": "A rede também usa link de afiliado, e isso é declarado abertamente na página Sobre: comprar por esse link pode gerar comissão, sem custo extra pra você. A diferença é que o comparativo sempre mostra o defeito real de cada produto, incluindo dos que a rede recomenda, o que não costuma acontecer numa publicidade paga tradicional."
+          "texto": "A rede também usa link de afiliado, e isso é declarado abertamente na página Sobre: comprar por esse link pode gerar comissão, sem custo extra pra você. A diferença é que o comparativo sempre mostra o ponto fraco de cada produto, incluindo dos que a rede recomenda, o que não costuma acontecer numa publicidade paga tradicional."
         },
         {
           "tipo": "subtitulo",
@@ -550,7 +620,7 @@
         },
         {
           "tipo": "paragrafo",
-          "texto": "Mesmo sem ser um post pago diretamente, receber o produto de graça do fabricante pra avaliar tende a gerar uma opinião mais favorável do que a de quem comprou com o próprio dinheiro. Não é sempre um problema, mas é bom saber que existe diferença entre avaliar algo que custou seu dinheiro e algo que chegou de brinde."
+          "texto": "Mesmo sem ser um post pago diretamente, receber o produto de graça do fabricante tende a gerar uma opinião mais favorável do que a de quem comprou com o próprio dinheiro. O guia do CONAR trata esse caso à parte, como \"mensagem ativada\" (o produto ou benefício veio da marca sem acordo para divulgar), e recomenda sinalizar o vínculo, por exemplo com #recebido ou um agradecimento à marca. Não é o mesmo que publicidade paga, mas a transparência sobre o vínculo continua valendo."
         },
         {
           "tipo": "subtitulo",
@@ -559,10 +629,29 @@
         {
           "tipo": "paragrafo",
           "texto": "Quando existe dúvida sobre a sinceridade da indicação, vale ler os comentários do próprio vídeo ou post: seguidores costumam perguntar diretamente se é publicidade, e esse tipo de pergunta, e a resposta quando existe, ajuda a entender melhor o contexto da indicação."
+        },
+        {
+          "tipo": "subtitulo",
+          "texto": "Fontes"
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "Código de Defesa do Consumidor, Lei 8.078/1990 (art. 36), no site do Planalto; Código Brasileiro de Autorregulamentação Publicitária (art. 28) e Guia de Marketing e Publicidade por Influenciadores Digitais (2026), ambos no site do CONAR. Lidos em 08/11/2026. Informação geral, não aconselhamento jurídico."
         }
       ],
       "sitesRelacionados": [],
-      "imagem": "/images/blog/produto-indicado-por-influenciador-e-publicidade.jpg"
+      "imagem": "/images/blog/produto-indicado-por-influenciador-e-publicidade.jpg",
+      "faq": [
+        {
+          "pergunta": "Quais hashtags servem para identificar publicidade?",
+          "resposta": "O guia do CONAR indica #publi e #publicidade, além dos recursos das plataformas, como \"parceria paga\". Termos em inglês, como #ad, podem não ser considerados compreensíveis."
+        },
+        {
+          "pergunta": "Influenciador que ganhou o produto precisa avisar?",
+          "resposta": "O guia recomenda sinalizar o vínculo, por exemplo com #recebido ou um agradecimento à marca, e trata esse caso à parte da publicidade paga."
+        }
+      ],
+      "dataAtualizacao": "2026-11-08"
     },
     {
       "slug": "preco-caro-nao-e-sinal-de-qualidade-o-que-aprendemos",
@@ -627,7 +716,7 @@
           "nome": "Amigo Pet",
           "url": "https://amigopet.dicasinteligentes.com",
           "cor": "#c8632c",
-          "descricao": "Comedouro automático comparado, com o defeito real de cada modelo."
+          "descricao": "Comedouro automático comparado, com o ponto fraco de cada modelo."
         }
       ],
       "imagem": "/images/blog/preco-caro-nao-e-sinal-de-qualidade-o-que-aprendemos.jpg"
@@ -635,13 +724,21 @@
     {
       "slug": "por-que-quase-todo-produto-tem-um-defeito-real",
       "categoria": "Por trás do comparativo",
-      "titulo": "Por que quase todo produto tem um defeito",
-      "resumo": "Por que desconfiamos mais de um produto sem nenhum contra do que de um com um defeito específico bem descrito.",
+      "titulo": "Nem todo contra é defeito",
+      "resumo": "Todo produto dos comparativos tem um contra. Contamos quantos são defeito relatado por comprador e quantos são só um limite de uso.",
       "dataPublicacao": "2026-09-27",
       "corpo": [
         {
           "tipo": "paragrafo",
-          "texto": "Depois de pesquisar produtos de categorias bem diferentes pra rede, uma coisa ficou clara: produto perfeito, sem nenhum contra real, é raro. E quando aparece um produto \"sem defeito nenhum\" na pesquisa, isso costuma significar pouca avaliação disponível, não perfeição de verdade."
+          "texto": "Todo produto dos nossos comparativos tem um contra. Quando contamos de onde cada um vem, deu para separar o que é defeito relatado por comprador do que é só um limite de uso. Produto perfeito, sem nenhum contra, é raro, e quando aparece \"sem defeito nenhum\" na pesquisa, costuma ser pouca avaliação, não perfeição."
+        },
+        {
+          "tipo": "subtitulo",
+          "texto": "A conta dos 147 contras"
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "59 contras se apoiam em relato de comprador, 8 em ficha técnica ou manual do fabricante e 80 em comparação dentro da lista, como ser a opção mais cara, ter poucas avaliações ou não ter um recurso que os outros têm. A contagem completa está no texto \"O defeito de cada categoria, em números\"."
         },
         {
           "tipo": "subtitulo",
@@ -649,15 +746,15 @@
         },
         {
           "tipo": "paragrafo",
-          "texto": "Produto com centenas ou milhares de avaliações teve tempo e volume de uso suficiente pra revelar problema que só aparece depois de meses, tipo motor que enfraquece ou peça que desgasta. Produto com poucas avaliações simplesmente não teve esse tempo ainda, o que é diferente de não ter defeito nenhum."
+          "texto": "Produto com centenas ou milhares de avaliações teve tempo de uso suficiente para mostrar problema que só aparece depois de meses, como motor que enfraquece ou peça que desgasta. Produto com poucas avaliações ainda não teve esse tempo, o que é diferente de não ter defeito."
         },
         {
           "tipo": "subtitulo",
-          "texto": "Regra que seguimos em todo comparativo da rede"
+          "texto": "A regra que seguimos"
         },
         {
           "tipo": "paragrafo",
-          "texto": "Nunca inventamos um defeito genérico só pra parecer equilibrado (tipo \"pode não agradar a todos\"), mas também nunca escondemos um defeito real só porque o produto é o recomendado da lista. Se existir reclamação específica e recorrente, ela aparece, mesmo no produto que ganhou o selo de \"mais avaliado\"."
+          "texto": "Não inventamos contra genérico só para parecer equilibrado, tipo \"pode não agradar a todos\". Quando existe reclamação específica, ela aparece, mesmo no produto que ganhou o selo de \"mais avaliado\". Quando não achamos reclamação, o contra é uma comparação honesta, como \"é a mais cara da lista\", e o próprio texto deixa isso claro."
         },
         {
           "tipo": "subtitulo",
@@ -665,15 +762,7 @@
         },
         {
           "tipo": "paragrafo",
-          "texto": "O Alatino é o trocador de fraldas portátil mais avaliado que pesquisamos (quase 3,5 mil avaliações) e ainda assim tem um contra real registrado: uma avaliação de 3 estrelas relata caixa chegando com peça faltando. Isso não tira ele do topo da lista, mas é a informação que você merece ter antes de comprar, não depois."
-        },
-        {
-          "tipo": "subtitulo",
-          "texto": "Isso vale até pro produto que a própria rede recomenda"
-        },
-        {
-          "tipo": "paragrafo",
-          "texto": "Nenhum produto que aparece como recomendado num comparativo da rede está livre desse princípio. Se ele tem uma reclamação específica e recorrente, ela aparece no card dele, mesmo sendo a opção com selo de \"mais avaliado\" ou \"melhor nota\" da categoria."
+          "texto": "O Alatino é o trocador de fraldas portátil mais avaliado que pesquisamos (quase 3,5 mil avaliações) e o contra dele vem de uma avaliação de 3 estrelas: caixa que chegou com peça faltando. É um relato único, o que pesa menos que um problema repetido. Mesmo assim ele aparece, dito como o que é, uma avaliação só."
         },
         {
           "tipo": "subtitulo",
@@ -681,7 +770,7 @@
         },
         {
           "tipo": "paragrafo",
-          "texto": "Uma avaliação ruim isolada, sem nenhuma outra parecida, costuma ser caso específico daquela pessoa (uso errado, unidade com problema de fabricação isolado). O que pesa de verdade na nossa análise é quando a mesma reclamação aparece em várias avaliações diferentes, o que indica um padrão do produto, não um caso isolado."
+          "texto": "Uma avaliação ruim isolada costuma ser caso específico (uso errado, unidade com defeito de fábrica). O que pesa de verdade é a mesma reclamação em várias avaliações, sinal de padrão do produto. Na nossa contagem, cerca de um quarto dos contras baseados em relato (16 de 59, contagem aproximada) cita uma avaliação só, e nesses casos o texto diz \"uma avaliação relata\"."
         }
       ],
       "sitesRelacionados": [
@@ -692,7 +781,18 @@
           "descricao": "Veja o comparativo de trocador de fraldas portátil completo."
         }
       ],
-      "imagem": "/images/blog/por-que-quase-todo-produto-tem-um-defeito-real.jpg"
+      "imagem": "/images/blog/por-que-quase-todo-produto-tem-um-defeito-real.jpg",
+      "faq": [
+        {
+          "pergunta": "Todo contra que vocês mostram é um defeito?",
+          "resposta": "Não. Pouco mais da metade (80 de 147) é comparação dentro da lista, como preço ou poucas avaliações. Os outros vêm de relato de comprador ou de ficha técnica. O texto de cada contra deixa claro qual é o caso."
+        },
+        {
+          "pergunta": "Por que mostrar um contra que veio de uma avaliação só?",
+          "resposta": "Porque é a informação que existe e pode importar para você. Mostramos dizendo que é uma avaliação só, para você pesar do jeito certo."
+        }
+      ],
+      "dataAtualizacao": "2026-11-08"
     },
     {
       "slug": "bateria-wifi-motor-os-pontos-de-falha-que-se-repetem",
@@ -785,6 +885,22 @@
         },
         {
           "tipo": "subtitulo",
+          "texto": "O que os números da rede mostram"
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "32 dos 147 produtos que comparamos têm menos de 100 avaliações, e 17 têm menos de 50. É mais de um em cada cinco. Por site: 12 de 30 no Amigo Pet, 11 de 56 na Casa Prática, 6 de 32 no Mundo Bebê e 3 de 29 no Café Ideal. Usamos 100 como referência só para esta contagem, não é um número mágico."
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "Com pouco histórico, há menos o que ler. Nos 32 produtos com menos de 100 avaliações, 12 contras (pouco mais de um terço) se apoiam em relato de comprador. Nos 64 com mais de mil, são 29 (45%). E em 10 dos 32 o contra é só o aviso de que o histórico é curto. Em outras palavras, o contra desses produtos diz menos porque ainda há pouco o que dizer."
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "No Mundo Bebê, o Maxi-Cosi Pebble tem 48 avaliações e, no nosso comparativo, um aviso de recall de uma base que o leitor precisa conferir no site do fabricante. Em produto de bebê com pouco histórico, recall e certificação do Inmetro passam a ser o critério principal, antes da nota."
+        },
+        {
+          "tipo": "subtitulo",
           "texto": "Quando vale considerar mesmo com pouco histórico"
         },
         {
@@ -828,7 +944,18 @@
           "descricao": "Veja o comparativo de bebedouro automático completo, com o histórico de cada modelo."
         }
       ],
-      "imagem": "/images/blog/produto-com-poucas-avaliacoes-vale-a-pena-arriscar.jpg"
+      "imagem": "/images/blog/produto-com-poucas-avaliacoes-vale-a-pena-arriscar.jpg",
+      "faq": [
+        {
+          "pergunta": "Quantas avaliações são o mínimo para confiar na nota?",
+          "resposta": "Não existe número mágico. Na contagem da rede usamos 100 como referência: abaixo disso a nota é incerta. Em produto caro, de bebê ou ligado a segurança, preferimos esperar o histórico crescer."
+        },
+        {
+          "pergunta": "Produto com poucas avaliações tem nota pior?",
+          "resposta": "Nos nossos dados, só um pouco: a nota média dos que têm menos de 100 avaliações é 4,47, contra 4,62 dos que têm mais de mil. A diferença maior é a incerteza, não a nota."
+        }
+      ],
+      "dataAtualizacao": "2026-11-08"
     },
     {
       "slug": "mesma-faixa-de-preco-qualidade-diferente",
@@ -896,12 +1023,12 @@
       "slug": "como-decidimos-o-comparativo-top-3",
       "categoria": "Por trás do comparativo",
       "titulo": "Como decidimos o Comparativo Top 3",
-      "resumo": "O critério real por trás de qual produto ganha o Top 3 de cada pilar, e por que não é simplesmente o mais vendido.",
+      "resumo": "A regra real por trás do Top 3 de cada pilar, com um exemplo em números e os limites que ela tem.",
       "dataPublicacao": "2026-09-27",
       "corpo": [
         {
           "tipo": "paragrafo",
-          "texto": "Todo pilar da rede tem uma página de \"comparativo top 3\": os produtos mais avaliados daquela categoria, lado a lado. O critério de entrada é sempre o mesmo (número de avaliações), mas a análise de qual serve melhor pra qual pessoa é onde o trabalho de verdade acontece."
+          "texto": "Todo pilar da rede tem uma página de comparativo Top 3: os produtos mais avaliados da categoria, lado a lado. A regra de entrada é uma só (número de avaliações), e ela tem limites que vale conhecer."
         },
         {
           "tipo": "subtitulo",
@@ -909,39 +1036,35 @@
         },
         {
           "tipo": "paragrafo",
-          "texto": "Os 3 produtos com mais avaliações dentro da lista pesquisada entram no comparativo, sem exceção nem preferência por marca. É uma regra simples e verificável: mais avaliação significa mais gente testou de verdade, o que é o sinal mais confiável que existe pra confiar num produto."
+          "texto": "Entram os 3 produtos com mais avaliações da lista pesquisada, sem exceção e sem preferência por marca. Na prática é uma ordenação automática pelo número de avaliações. Não há desempate por nota nem outra regra: se dois produtos empatam no número, vale a ordem em que aparecem na lista."
         },
         {
           "tipo": "subtitulo",
-          "texto": "A análise não termina no número"
+          "texto": "Um exemplo com números: caixas de transporte"
         },
         {
           "tipo": "paragrafo",
-          "texto": "Depois de definir os 3, o comparativo explica qual serve melhor pra qual perfil, não qual é \"o melhor\" de forma genérica. No comparativo de transportadora de pet, por exemplo, o modelo mais avaliado é o mais barato, mas isso não significa que ele sirva melhor pra todo mundo: quem viaja de avião com o pet precisa de outro critério (tamanho aprovado por companhia aérea), não só nota e preço."
+          "texto": "A lista de transportadoras do Amigo Pet tem 4 produtos. Entram a MidWest Spree (32.454 avaliações, R$ 177), a Furacão Pet Luxo (1.763 avaliações, R$ 51 a R$ 59) e a Chalesco Gulliver (38 avaliações). Fica de fora a bolsa Up4You, com 23 avaliações e a maior nota do grupo, 4,8. O mais avaliado não é o mais barato: o mais barato é a Furacão."
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "Repare no terceiro lugar: 38 avaliações. Quando a lista é pequena, o Top 3 pode incluir um produto de pouco histórico só porque a lista acabou. Por isso cada coluna mostra o número de avaliações e o contra, para você pesar a diferença."
         },
         {
           "tipo": "subtitulo",
-          "texto": "Por que isso é diferente de \"mais vendido\""
+          "texto": "Mais avaliado não é o mesmo que melhor"
         },
         {
           "tipo": "paragrafo",
-          "texto": "Mais vendido é uma métrica de venda, não de satisfação de quem já usou. Mais avaliado é uma métrica de gente que efetivamente usou o produto e voltou pra deixar uma opinião, o que costuma refletir melhor a experiência real de uso."
+          "texto": "Mais vendido mede venda. Mais avaliado mede gente que voltou para dar opinião, o que costuma refletir melhor o uso. Mas também tem limite: avaliação pode ser comprada (veja o texto sobre avaliação falsa), produto antigo acumula mais avaliações que produto novo, e um anúncio que reúne variações pode somar avaliações de versões diferentes. O volume decide quem entra. A decisão de qual serve melhor para você vem da análise do contra, do preço e do uso."
         },
         {
           "tipo": "subtitulo",
-          "texto": "O que acontece quando um produto sai de linha"
+          "texto": "Quando um dos 3 sai de linha"
         },
         {
           "tipo": "paragrafo",
-          "texto": "Se um dos 3 produtos do comparativo sai de linha ou fica indisponível, o próximo mais avaliado da lista pesquisada assume o lugar. O comparativo é revisado nesses casos, não é uma lista fixa publicada uma vez e esquecida."
-        },
-        {
-          "tipo": "subtitulo",
-          "texto": "Empate técnico entre o 3º e o 4º colocado"
-        },
-        {
-          "tipo": "paragrafo",
-          "texto": "Quando a diferença de avaliação entre o 3º e o 4º produto da lista é muito pequena, o critério de desempate leva em conta a nota, não só o volume. Isso é declarado quando acontece, em vez de simplesmente omitir que a decisão foi apertada."
+          "texto": "Se um dos produtos fica indisponível, o próximo mais avaliado da lista assume o lugar quando percebemos. Preço e avaliações são pesquisados em um dia e podem ter mudado depois, por isso mostramos sempre faixa de preço. Confira o valor na Amazon antes de comprar."
         }
       ],
       "sitesRelacionados": [
@@ -952,74 +1075,98 @@
           "descricao": "Veja o comparativo Top 3 de transportadora de pet, com a análise completa."
         }
       ],
-      "imagem": "/images/blog/como-decidimos-o-comparativo-top-3.jpg"
+      "imagem": "/images/blog/como-decidimos-o-comparativo-top-3.jpg",
+      "faq": [
+        {
+          "pergunta": "O Top 3 é o melhor da categoria?",
+          "resposta": "Não. É o trio com mais avaliações. Mais avaliações indicam mais gente que usou, mas não garantem que o produto serve para o seu caso. O que ajuda a decidir é o contra e o preço de cada um."
+        },
+        {
+          "pergunta": "E se dois produtos empatam em avaliações?",
+          "resposta": "Não existe regra de desempate: vale a ordem em que os produtos aparecem na lista. Em geral o empate é raro, mas pode acontecer quando dois produtos dividem a mesma página de avaliações."
+        }
+      ],
+      "dataAtualizacao": "2026-11-08"
     },
     {
       "slug": "o-que-o-defeito-mais-comum-de-cada-categoria-revela",
       "categoria": "Por trás do comparativo",
-      "titulo": "O que o defeito mais comum revela",
-      "resumo": "Cada categoria de produto tem um tipo de reclamação que se repete mais que as outras, e isso ensina o que checar antes de comprar.",
+      "titulo": "O defeito de cada categoria, em números",
+      "resumo": "Lemos um por um os 147 contras dos nossos comparativos e contamos o tipo de cada um. O resultado corrigiu parte do que a gente achava.",
       "dataPublicacao": "2026-09-27",
       "corpo": [
         {
           "tipo": "paragrafo",
-          "texto": "Depois de ler avaliações reais de compradores pesquisando produto pra rede, dá pra perceber que cada categoria tem um tipo de defeito que aparece com mais frequência que os outros, quase um padrão da própria categoria, não só do produto específico."
+          "texto": "A versão anterior deste texto descrevia o defeito típico de cada categoria sem número nenhum. Quando fizemos a conta, parte do que estava escrito não se sustentou. Esta é a versão corrigida."
         },
         {
           "tipo": "subtitulo",
-          "texto": "Móveis e organizadores: montagem e material"
+          "texto": "Como contamos"
         },
         {
           "tipo": "paragrafo",
-          "texto": "A reclamação mais recorrente em produto de organização (prateleira, caixa, organizador) é sobre dificuldade de montagem ou material mais fino do que a foto sugere. Vale ler especificamente as avaliações que mencionam \"montagem\" antes de comprar esse tipo de produto."
+          "texto": "Reunimos o contra de cada produto dos comparativos de Casa Prática, Café Ideal, Amigo Pet e Mundo Bebê: 147 produtos, um contra para cada. Lemos um por um e marcamos duas coisas: o tipo principal do problema e de onde a informação veio, que pode ser relato de comprador, ficha técnica ou manual do fabricante, ou apenas uma comparação dentro da lista (preço, nota, falta de um recurso)."
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "Dois limites importantes. A classificação foi feita por nós, sem auditoria externa, e quando um contra cita dois problemas ficamos com o que mais pesa na compra. E os 147 produtos são os que escolhemos comparar, não uma amostra do mercado: os números mostram o que aparece nos nossos comparativos, não a taxa de defeito de cada marca."
         },
         {
           "tipo": "subtitulo",
-          "texto": "Produto pra pet: durabilidade do material"
+          "texto": "Primeiro achado: pouco mais da metade dos contras nem é defeito"
         },
         {
           "tipo": "paragrafo",
-          "texto": "Em produto de uso diário e resistente (transportadora, arranhador, caminha), a reclamação mais comum é sobre desgaste mais rápido do que esperado, principalmente em pet de porte grande ou muito ativo."
+          "texto": "Dos 147 contras, 80 não se apoiam em relato de comprador. São limites de uso e comparações, como ser a opção mais cara da lista, ter poucas avaliações, não vir com tampa ou depender do Wi-Fi. Outros 59 vêm de relato de comprador e 8 da ficha técnica ou do manual do fabricante."
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "Por isso \"defeito mais comum\" é exagero para boa parte dos produtos. Muitas vezes o que existe é um limite que só pesa para certo tipo de uso."
         },
         {
           "tipo": "subtitulo",
-          "texto": "Equipamento de cozinha: precisão e consistência"
+          "texto": "O que aparece quando há relato ou ficha técnica"
         },
         {
           "tipo": "paragrafo",
-          "texto": "Em produto que promete medir ou controlar algo (balança, temporizador, termômetro), a reclamação mais comum é sobre a precisão variar de unidade pra unidade do mesmo modelo, não sobre o produto quebrar."
+          "texto": "Olhando só os 67 contras apoiados em relato de comprador ou em ficha técnica, o tipo mais frequente é desgaste, quebra ou material fraco (26). Depois vêm tamanho, capacidade ou limite de carga diferente do esperado (12) e montagem, instalação ou encaixe (9)."
         },
         {
           "tipo": "subtitulo",
-          "texto": "Produto de bebê: segurança em primeiro lugar"
+          "texto": "Por categoria"
+        },
+        {
+          "tipo": "lista",
+          "itens": [
+            "Pet (16 contras com relato): 9 são desgaste ou material fraco, como encaixe de plástico que quebra em poucos dias, enchimento fino e tecido que piora na lavagem. Aqui o que a gente achava se confirmou.",
+            "Cozinha, no Café Ideal (11): 7 são desgaste ou defeito físico, como jarra de vidro que racha, vazamento de água e cafeteira que para de esquentar. Precisão de medida apareceu em 1 só, uma balança com a leitura variando alguns miligramas. A ideia de que precisão era o problema da cozinha não se sustentou.",
+            "Organizadores, na Casa Prática (22): montagem ou fixação (6) e tamanho ou limite de carga diferente do esperado (6) empatam na frente. Material fino ficou atrás, com 3.",
+            "Bebê, no Mundo Bebê (18): 7 são desgaste ou material, como rodinha frágil, suporte de banheira que enferruja e colchonete fino. Segurança aparece em 2. A ideia de que o problema do bebê era a segurança, e não a durabilidade, não se sustentou na contagem."
+          ]
         },
         {
           "tipo": "paragrafo",
-          "texto": "Aqui o padrão muda: a reclamação que mais importa não é sobre durabilidade ou estética, é sobre segurança (trava que falha, encaixe frouxo). É por isso que todo produto de bebê da rede passa por uma checagem extra de recall e certificação, além da nota e do preço."
+          "texto": "Segurança aparecer pouco no contra não quer dizer que importe pouco. É o tipo de problema que mais pesa na decisão, e por isso todo produto de bebê da rede passa por uma checagem extra de recall e certificação, mesmo quando o contra escrito é outro."
         },
         {
           "tipo": "subtitulo",
-          "texto": "Use isso a seu favor na próxima compra"
+          "texto": "Onde a fixação falha: banheiro"
         },
         {
           "tipo": "paragrafo",
-          "texto": "Antes de comprar qualquer coisa, pense em qual é o defeito mais provável pra aquele tipo específico de produto, e procure especificamente por ele nas avaliações, em vez de ler tudo sem foco nenhum."
+          "texto": "Entre os 5 nichos e prateleiras de banheiro da Casa Prática, 4 têm contra de fixação ou montagem: 2 por cola que não segura direito, 1 por encaixe frágil e 1 por parafuso que não encaixa com instrução mal impressa. O quinto tem outro problema, uma peça que chegou manchada de cola."
         },
         {
           "tipo": "subtitulo",
-          "texto": "O padrão também aparece em produto de limpeza e organização adesiva"
+          "texto": "O que fazer com isso"
         },
         {
           "tipo": "paragrafo",
-          "texto": "Em produto que promete facilitar tarefa de organização por meio de adesivo ou ventosa, a reclamação mais comum tende a ser sobre a fixação não segurar como prometido, um padrão parecido com o de montagem em móveis, mas específico da forma como o produto é instalado, não guardado."
-        },
-        {
-          "tipo": "subtitulo",
-          "texto": "Conhecer o padrão da categoria economiza tempo de pesquisa"
+          "texto": "Antes de comprar, pense em qual desses tipos pesa mais para o produto que você quer e procure por ele nas avaliações. Em organizador, busque \"montagem\" e a medida real. Em produto de pet e de bebê, busque quanto tempo durou. Em cafeteira, busque \"vazamento\" e \"parou de esquentar\"."
         },
         {
           "tipo": "paragrafo",
-          "texto": "Em vez de ler todas as avaliações de um produto sem direção, ir direto no tipo de defeito mais comum daquela categoria, usando os padrões descritos aqui como ponto de partida, acelera bastante a pesquisa, sem abrir mão de checar o que realmente importa antes de comprar."
+          "texto": "E se o contra de um produto for \"é o mais caro\" ou \"tem poucas avaliações\", isso não é defeito. É só um aviso de que a decisão depende do seu uso."
         }
       ],
       "sitesRelacionados": [
@@ -1027,7 +1174,7 @@
           "nome": "Casa Prática",
           "url": "https://casapratica.dicasinteligentes.com",
           "cor": "#0f6e56",
-          "descricao": "Organização de casa, com o defeito real declarado em cada produto."
+          "descricao": "Organização de casa, com o ponto fraco declarado em cada produto."
         },
         {
           "nome": "Mundo Bebê",
@@ -1036,7 +1183,18 @@
           "descricao": "Produto de bebê com checagem extra de segurança em cada comparativo."
         }
       ],
-      "imagem": "/images/blog/o-que-o-defeito-mais-comum-de-cada-categoria-revela.jpg"
+      "imagem": "/images/blog/o-que-o-defeito-mais-comum-de-cada-categoria-revela.jpg",
+      "dataAtualizacao": "2026-11-08",
+      "faq": [
+        {
+          "pergunta": "Como vocês classificaram os 147 contras?",
+          "resposta": "Um por um, à mão. Cada contra recebeu um tipo principal (por exemplo desgaste, montagem, tamanho ou preço) e uma origem (relato de comprador, ficha técnica ou comparação na lista). Outra pessoa poderia classificar alguns de forma diferente, por isso mostramos contagens e não porcentagens."
+        },
+        {
+          "pergunta": "Isso mostra qual marca tem mais defeito?",
+          "resposta": "Não. São produtos que escolhemos comparar, com um contra para cada, então o resultado não mede a taxa de defeito de nenhuma marca. Serve para saber o que procurar nas avaliações de cada tipo de produto."
+        }
+      ]
     }
   ]
 }

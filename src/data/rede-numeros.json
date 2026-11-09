@@ -1,13 +1,13 @@
 {
-  "geradoEm": "2026-11-02",
-  "receitas": 22,
-  "produtos": 143,
-  "comDefeitoDeclarado": 143,
-  "notaMedia": 4.58,
+  "geradoEm": "2026-11-08",
+  "receitas": 26,
+  "produtos": 147,
+  "comDefeitoDeclarado": 147,
+  "notaMedia": 4.59,
   "notaMenor": 3.2,
   "abaixoDe4": 2,
-  "de45ouMais": 104,
-  "avaliacoes": 329302,
+  "de45ouMais": 108,
+  "avaliacoes": 333873,
   "sites": [
     {
       "nome": "Casa Prática",
@@ -48,14 +48,14 @@
     {
       "nome": "Mundo Bebê",
       "url": "https://mundobebe.dicasinteligentes.com",
-      "produtos": 28,
-      "comDefeitoDeclarado": 28,
-      "precoMenor": 60,
+      "produtos": 32,
+      "comDefeitoDeclarado": 32,
+      "precoMenor": 45,
       "precoMaior": 3150,
-      "notaMedia": 4.65,
+      "notaMedia": 4.67,
       "notaMenor": 3.2,
       "notaMaior": 4.9,
-      "avaliacoes": 87980
+      "avaliacoes": 92551
     }
   ]
 }
