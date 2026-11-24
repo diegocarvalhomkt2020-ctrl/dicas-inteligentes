@@ -3,17 +3,18 @@ import Layout from '../layouts/Layout.astro';
 import blog from '../data/blog.json';
 import rede from '../data/rede-numeros.json';
 
-// Posts com dado próprio da pesquisa, em destaque na home pra ajudar o Google a descobrir o blog.
-const slugsDestaque = [
+// Dois grupos de posts: o que descobrimos nos nossos dados e o que ajuda antes de comprar.
+const pegar = (slugs) => slugs.map((s) => blog.posts.find((p) => p.slug === s)).filter(Boolean);
+const postsPesquisa = pegar([
   'preco-caro-nao-e-sinal-de-qualidade-o-que-aprendemos',
-  'mesma-faixa-de-preco-qualidade-diferente',
   'bateria-wifi-motor-os-pontos-de-falha-que-se-repetem',
   'produto-com-poucas-avaliacoes-vale-a-pena-arriscar',
-];
-const destaques = slugsDestaque
-  .map((s) => blog.posts.find((p) => p.slug === s))
-  .filter(Boolean);
-
+]);
+const postsAntesDeComprar = pegar([
+  'como-identificar-avaliacao-falsa-na-amazon',
+  'nota-5-estrelas-nao-significa-nada-sozinha',
+  'produto-indicado-por-influenciador-e-publicidade',
+]);
 
 // Números contados nos dados publicados dos sites (scripts/gerar-numeros-rede.py).
 const fmt = (n) => n.toLocaleString('pt-BR');
@@ -23,13 +24,17 @@ const milhares = Math.round(rede.avaliacoes / 1000);
 const dataNumeros = rede.geradoEm.split('-').reverse().join('/');
 const pctAlta = Math.round((rede.de45ouMais / rede.produtos) * 100);
 
+// Classificação manual dos contras (blog: "O que o defeito mais comum de cada categoria revela", 08/11/2026).
+const contras = { total: 147, semRelato: 80, comRelato: 59, fichaTecnica: 8 };
+const pctSemRelato = Math.round((contras.semRelato / contras.total) * 100);
+
 const site = "https://dicasinteligentes.com";
 
 const sites = [
   {
     nome: "Casa Prática",
     url: "https://casapratica.dicasinteligentes.com",
-    descricao: "Organização de casa por zona, sem gastar à toa.",
+    descricao: "Organização de casa por zona do cômodo, com preço em faixa e o ponto fraco de cada produto.",
     cor: "#0f6e56",
     corFundo: "#eef7f3",
     icone: '<path d="M3 11l9-7 9 7"/><path d="M5 10v9a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1v-9"/>',
@@ -37,7 +42,7 @@ const sites = [
   {
     nome: "Amigo Pet",
     url: "https://amigopet.dicasinteligentes.com",
-    descricao: "Comparativos honestos de produto pra gato e cachorro.",
+    descricao: "Produtos para gato e cachorro comparados separadamente, porque a necessidade de cada um é outra.",
     cor: "#c8632c",
     corFundo: "#fdf0e6",
     icone: '<circle cx="12" cy="8" r="3"/><path d="M7 21v-2a5 5 0 0 1 10 0v2"/>',
@@ -45,7 +50,7 @@ const sites = [
   {
     nome: "Bela Receita",
     url: "https://belareceita.dicasinteligentes.com",
-    descricao: "Receitas fáceis, do dia a dia à ocasião especial.",
+    descricao: "Receitas passo a passo com tempo de preparo real e ingrediente fácil de achar.",
     cor: "#a12a2a",
     corFundo: "#faeaea",
     icone: '<path d="M11 3v6M8 3v6M14 3v6M8 9c0 2 1 3 3 3s3-1 3-3M11 12v9"/>',
@@ -53,7 +58,7 @@ const sites = [
   {
     nome: "Café Ideal",
     url: "https://cafe.dicasinteligentes.com",
-    descricao: "Cafeteira, moedor e mais, pra escolher sem chute.",
+    descricao: "Cafeteira, moedor e copo térmico para quem já bebe café todo dia.",
     cor: "#6f4423",
     corFundo: "#f3ebe1",
     icone: '<path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/>',
@@ -61,18 +66,10 @@ const sites = [
   {
     nome: "Mundo Bebê",
     url: "https://mundobebe.dicasinteligentes.com",
-    descricao: "Produto de bebê é decisão de segurança, sempre com o ponto fraco declarado.",
+    descricao: "Produto de bebê com checagem extra de recall e certificação, além do ponto fraco declarado.",
     cor: "#4f7d8c",
     corFundo: "#ecf3f4",
     icone: '<path d="M8 2v4M16 2v4"/><rect x="4" y="8" width="16" height="13" rx="3"/><path d="M9 13a3 3 0 0 0 6 0"/>',
-  },
-  {
-    nome: "E-books",
-    url: "/ebooks/",
-    descricao: "Guias em PDF prontos pra usar, direto no celular.",
-    cor: "#8a5a9e",
-    corFundo: "#f2ecf5",
-    icone: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>',
   },
 ];
 
@@ -90,12 +87,13 @@ const organizationSchema = {
   "@type": "Organization",
   name: "Dicas Inteligentes",
   url: `${site}/`,
+  email: "contato@dicasinteligentes.com",
   description: "Rede de sites de comparativos e listas de produto: organização de casa, pet, receitas, café e bebê.",
 };
 ---
 <Layout
   title="Comparativos honestos, sem enrolação"
-  description="A rede Dicas Inteligentes pesquisa produto de verdade e nunca esconde o defeito. Preço sempre em faixa, nota sempre real. Escolha seu assunto."
+  description="Pesquisamos produto lendo avaliações de quem comprou e mostramos o ponto fraco de cada um. Preço em faixa, nota real e a nossa contagem de 147 contras."
 >
   <script type="application/ld+json" set:html={JSON.stringify(websiteSchema)} />
   <script type="application/ld+json" set:html={JSON.stringify(organizationSchema)} />
@@ -104,17 +102,74 @@ const organizationSchema = {
     <p class="eyebrow">Dicas Inteligentes</p>
     <h1>Comparativo <span class="destaque">honesto</span> de produto, sem enrolação.</h1>
     <p class="hero-texto">
-      Preço sempre em faixa, nunca fixo. Nota só quando é avaliação real.
-      E todo produto vem com o defeito que ninguém conta, pesquisado
-      direto nas avaliações de quem já comprou.
+      A gente não tem os produtos em mãos. O que fazemos é ler as avaliações de
+      quem comprou, contar o que se repete e mostrar o ponto fraco de cada um
+      antes de você decidir. Preço sempre em faixa, nota só quando é real.
+    </p>
+    <p class="hero-links">
+      <a class="botao" href="/blog/">Ler o blog</a>
+      <a class="botao-sec" href="/metodo/">Ver como pesquisamos</a>
     </p>
   </section>
 
+  <section class="achado">
+    <p class="rotulo">O que a nossa pesquisa encontrou</p>
+    <h2>Mais da metade dos "defeitos" que escrevemos nem é defeito</h2>
+    <p>
+      Reunimos o ponto fraco de cada um dos {contras.total} produtos dos nossos
+      comparativos e classificamos um por um. {contras.semRelato} deles
+      ({pctSemRelato}%) não vêm de relato de comprador: são limites de uso ou
+      comparações, como ser a opção mais cara da lista, ter poucas avaliações ou
+      depender de Wi-Fi. Outros {contras.comRelato} vêm de relato de comprador e
+      {contras.fichaTecnica} da ficha técnica do fabricante.
+    </p>
+    <p>
+      Nos casos com relato, o problema que mais se repete é desgaste, quebra ou
+      material fraco (26 casos), seguido de tamanho ou capacidade diferente do
+      esperado (12) e de montagem ou encaixe (9). Segurança apareceu em só 2
+      contras de bebê, mas todo produto de bebê da rede passa por checagem de
+      recall e certificação mesmo assim.
+    </p>
+    <p class="achado-limite">
+      Limites: a classificação foi feita por nós, sem auditoria externa, e os
+      {contras.total} produtos são os que escolhemos comparar, não uma amostra do
+      mercado. Contado em 08/11/2026.
+    </p>
+    <p class="achado-link"><a href="/blog/o-que-o-defeito-mais-comum-de-cada-categoria-revela/">Ler a análise completa →</a></p>
+  </section>
+
+  <section class="blog-destaque">
+    <h2>No blog</h2>
+
+    <h3>O que aprendemos pesquisando</h3>
+    <div class="blog-grade">
+      {postsPesquisa.map((p) => (
+        <a class="blog-card" href={`/blog/${p.slug}/`}>
+          <strong>{p.titulo}</strong>
+          <span>{p.resumo}</span>
+        </a>
+      ))}
+    </div>
+
+    <h3>Antes de comprar</h3>
+    <div class="blog-grade">
+      {postsAntesDeComprar.map((p) => (
+        <a class="blog-card" href={`/blog/${p.slug}/`}>
+          <strong>{p.titulo}</strong>
+          <span>{p.resumo}</span>
+        </a>
+      ))}
+    </div>
+
+    <p class="blog-todos"><a href="/blog/">Ver todos os {blog.posts.length} posts do blog →</a></p>
+  </section>
+
   <section class="sites">
-    <h2>Por onde você quer começar?</h2>
+    <h2>Os sites da rede</h2>
+    <p class="sites-intro">Cada site cuida de um assunto, com a mesma regra de pesquisa.</p>
     <div class="sites-grade">
       {sites.map((s) => (
-        <a class="site-card" href={s.url} rel={s.url.startsWith('http') ? 'noopener' : undefined} style={`--cor-card:${s.cor}; --cor-card-bg:${s.corFundo}`}>
+        <a class="site-card" href={s.url} rel="noopener" style={`--cor-card:${s.cor}; --cor-card-bg:${s.corFundo}`}>
           <div class="icone" set:html={`<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${s.icone}</svg>`} />
           <strong>{s.nome}</strong>
           <span>{s.descricao}</span>
@@ -150,42 +205,34 @@ const organizationSchema = {
     <p class="numeros-leitura">
       A nota média da rede é {nota(rede.notaMedia)}, e {pctAlta}% dos produtos têm 4,5 ou mais. Só {rede.abaixoDe4} ficam abaixo de 4.
       Quando quase tudo tem nota alta, a nota sozinha não separa o bom do ruim.
-      Por isso cada produto mostra o defeito que os compradores mais citam.
+      Por isso cada produto mostra o ponto fraco que encontramos.
     </p>
-  </section>
-
-  <section class="blog-destaque">
-    <h2>No blog: o que aprendemos pesquisando</h2>
-    <div class="blog-grade">
-      {destaques.map((p) => (
-        <a class="blog-card" href={`/blog/${p.slug}/`}>
-          <strong>{p.titulo}</strong>
-          <span>{p.resumo}</span>
-        </a>
-      ))}
-    </div>
-    <p class="blog-todos"><a href="/blog/">Ver todos os posts do blog →</a></p>
   </section>
 
   <section class="metodo">
-    <h2>Como trabalhamos</h2>
+    <h2>Como trabalhamos e como nos sustentamos</h2>
     <p>
-      Não temos os produtos em mãos, e é melhor dizer isso logo. O que
-      fazemos é ler, produto por produto, as avaliações de quem comprou e
-      mostrar o que se repete, principalmente o defeito. Por isso nenhum
-      produto entra numa lista sem um problema real citado por compradores,
-      e nenhum defeito é inventado.
+      Não temos os produtos em mãos, e é melhor dizer isso logo. Lemos, produto
+      por produto, as avaliações de quem comprou e a ficha do fabricante, e
+      mostramos o que se repete. Quando há relato de comprador, o ponto fraco
+      vem dele. Quando não há, o ponto fraco é um limite de uso ou uma
+      comparação dentro da lista, e dizemos isso.
     </p>
     <p>
-      Preço é sempre faixa, porque muda toda hora. Nota só aparece quando
-      existe avaliação suficiente por trás dela. E não é sobre indicar o
-      mais caro: é sobre mostrar o que vale saber antes de comprar.
+      Preço é sempre faixa, porque muda toda hora. Nota só aparece quando existe
+      avaliação suficiente por trás dela. Os links de compra são de afiliado:
+      se você comprar por eles, podemos receber uma comissão, sem custo extra
+      para você. É isso que paga a pesquisa, e não muda o que escrevemos.
     </p>
-    <p class="metodo-link"><a href="/metodo/">Veja o passo a passo completo da pesquisa →</a></p>
+    <p class="metodo-link">
+      <a href="/metodo/">Passo a passo da pesquisa →</a>
+      · <a href="/sobre/">Sobre a rede →</a>
+      · <a href="/sobre/#contato">Fale com a gente →</a>
+    </p>
   </section>
 
   <style>
-    .hero { padding: 3rem 0 2.5rem; text-align: center; }
+    .hero { padding: 3rem 0 2rem; text-align: center; }
     .eyebrow {
       text-transform: uppercase;
       letter-spacing: 0.12em;
@@ -204,13 +251,68 @@ const organizationSchema = {
     }
     .hero h1 .destaque { color: var(--cor-acento); }
     .hero-texto {
-      max-width: 560px;
+      max-width: 580px;
       margin: 0 auto;
       color: var(--cor-texto-suave);
       font-size: 1.05rem;
     }
-    .sites { margin: 2rem 0; }
-    .sites h2 { font-size: 1.25rem; margin: 0 0 1.25rem; text-align: center; }
+    .hero-links { margin: 1.5rem 0 0; display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap; }
+    .botao, .botao-sec {
+      display: inline-block;
+      padding: 0.65rem 1.2rem;
+      border-radius: 999px;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .botao { background: var(--cor-acento); color: #fff; }
+    .botao-sec { border: 1.5px solid var(--cor-acento); color: var(--cor-acento); background: transparent; }
+
+    .achado {
+      margin: 2rem 0 0;
+      padding: 1.75rem;
+      background: var(--cor-superficie);
+      border: 1px solid var(--cor-borda);
+      border-left: 5px solid var(--cor-acento);
+      border-radius: 14px;
+    }
+    .rotulo {
+      margin: 0 0 0.4rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: var(--cor-acento);
+    }
+    .achado h2 { font-size: 1.4rem; line-height: 1.25; margin: 0 0 0.9rem; }
+    .achado p { margin: 0 0 0.8rem; }
+    .achado .achado-limite { font-size: 0.88rem; color: var(--cor-texto-suave); }
+    .achado .achado-link { margin: 0; font-weight: 600; }
+
+    .blog-destaque { margin: 2.75rem 0 0; }
+    .blog-destaque h2 { font-size: 1.25rem; margin: 0 0 0.25rem; text-align: center; }
+    .blog-destaque h3 { font-size: 1rem; margin: 1.5rem 0 0.75rem; color: var(--cor-texto-suave); }
+    .blog-grade {
+      display: grid;
+      gap: 1rem;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    }
+    .blog-card {
+      display: block;
+      border: 1px solid var(--cor-borda);
+      background: var(--cor-superficie);
+      border-radius: 14px;
+      padding: 1.1rem 1.25rem;
+      text-decoration: none;
+      color: var(--cor-texto);
+    }
+    .blog-card strong { display: block; margin-bottom: 0.4rem; font-size: 1rem; }
+    .blog-card span { font-size: 0.88rem; color: var(--cor-texto-suave); }
+    .blog-todos { text-align: center; margin: 1.25rem 0 0; font-weight: 600; }
+
+    .sites { margin: 3rem 0 0; }
+    .sites h2 { font-size: 1.25rem; margin: 0 0 0.4rem; text-align: center; }
+    .sites-intro { text-align: center; color: var(--cor-texto-suave); font-size: 0.92rem; margin: 0 0 1.25rem; }
     .sites-grade {
       display: grid;
       gap: 1rem;
@@ -244,6 +346,7 @@ const organizationSchema = {
       font-size: 1.1rem;
     }
     .site-card span { font-size: 0.9rem; color: var(--cor-texto-suave); }
+
     .numeros { margin: 3rem 0 0; }
     .numeros h2 { font-size: 1.25rem; margin: 0 0 0.5rem; text-align: center; }
     .numeros-intro { text-align: center; color: var(--cor-texto-suave); font-size: 0.9rem; margin: 0 0 1.5rem; }
@@ -290,24 +393,7 @@ const organizationSchema = {
     .numeros-site dd { margin: 0; font-weight: 700; text-align: right; }
     .sem-quebra { white-space: nowrap; }
     .numeros-leitura { max-width: 640px; margin: 1.5rem auto 0; text-align: center; color: var(--cor-texto-suave); font-size: 0.95rem; }
-    .blog-destaque { margin: 2.5rem 0 0; }
-    .blog-destaque h2 { font-size: 1.25rem; margin: 0 0 1.25rem; text-align: center; }
-    .blog-grade {
-      display: grid;
-      gap: 1rem;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    }
-    .blog-card {
-      display: block;
-      border: 1px solid var(--cor-borda);
-      border-radius: 14px;
-      padding: 1.1rem 1.25rem;
-      text-decoration: none;
-      color: var(--cor-texto);
-    }
-    .blog-card strong { display: block; margin-bottom: 0.4rem; font-size: 1rem; }
-    .blog-card span { font-size: 0.88rem; color: var(--cor-texto-suave); }
-    .blog-todos { text-align: center; margin: 1.1rem 0 0; font-weight: 600; }
+
     .metodo {
       margin: 3rem 0 2rem;
       padding: 1.75rem;
