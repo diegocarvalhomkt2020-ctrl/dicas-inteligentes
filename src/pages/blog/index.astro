@@ -5,15 +5,15 @@ import dados from '../../data/blog.json';
 const posts = [...dados.posts].sort((a, b) => b.dataPublicacao.localeCompare(a.dataPublicacao));
 
 const cores = {
-  'Educação de consumo': '#3a6ea5',
-  'Por trás do comparativo': '#e8722c',
+  'Educação de consumo': '#1d4e89',
+  'Por trás do comparativo': '#b9410b',
 };
 const ordemCategorias = ['Educação de consumo', 'Por trás do comparativo'];
 const secoes = ordemCategorias
   .filter((categoria) => posts.some((p) => p.categoria === categoria))
   .map((categoria) => ({
     categoria,
-    cor: cores[categoria] || '#e8722c',
+    cor: cores[categoria] || '#b9410b',
     posts: posts.filter((p) => p.categoria === categoria),
   }));
 
@@ -29,65 +29,49 @@ const breadcrumbSchema = {
 <Layout title="Blog" description="Como comprar com mais segurança e menos arrependimento: o que aprendemos pesquisando produto de verdade em 5 categorias diferentes.">
   <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
 
-  <nav class="trilha"><a href="/">Início</a> &rsaquo; Blog</nav>
+  <header class="faixa-titulo">
+    <div class="coluna">
+      <nav class="trilha" aria-label="Você está em"><a href="/">Início</a> &rsaquo; Blog</nav>
+      <h1>Blog</h1>
+      <p>
+        Educação de consumo e o que aprendemos pesquisando produto de verdade nas 5
+        categorias da rede, sem vender nada, só o que vale saber antes de comprar.
+      </p>
+    </div>
+  </header>
 
-  <h1>Blog</h1>
-  <p>
-    Educação de consumo e o que aprendemos pesquisando produto de verdade nas 5
-    categorias da rede, sem vender nada, só o que vale saber antes de comprar.
-  </p>
+  <div class="coluna">
+    {posts.length === 0 && (
+      <p class="em-breve">Ainda não tem post publicado aqui.</p>
+    )}
 
-  {posts.length === 0 && (
-    <p class="em-breve">Ainda não tem post publicado aqui.</p>
-  )}
-
-  {secoes.map((secao) => (
-    <section class="secao" style={`--cor-categoria:${secao.cor}`}>
-      <h2>{secao.categoria}</h2>
-      <div class="grade">
-        {secao.posts.map((p) => (
-          <a href={`/blog/${p.slug}/`} class="cartao">
-            {p.imagem && <img src={p.imagem.replace('.jpg', '-mini.jpg')} alt={p.titulo} width="360" height="240" loading="lazy" />}
-            <div class="cartao-texto">
+    {secoes.map((secao) => (
+      <section class="secao" style={`--cor-categoria:${secao.cor}`}>
+        <div class="regua"></div>
+        <h2>{secao.categoria}</h2>
+        <div class="grade">
+          {secao.posts.map((p) => (
+            <a href={`/blog/${p.slug}/`} class="cartao">
+              {p.imagem && <img src={p.imagem.replace('.jpg', '-mini.jpg')} alt={p.titulo} width="480" height="320" loading="lazy" />}
               <h3>{p.titulo}</h3>
               <p>{p.resumo}</p>
-            </div>
-          </a>
-        ))}
-      </div>
-    </section>
-  ))}
+            </a>
+          ))}
+        </div>
+      </section>
+    ))}
+  </div>
 
   <style>
-    .trilha { font-size: 0.85rem; color: var(--cor-texto-suave); margin-bottom: 1rem; }
-    .trilha a { color: var(--cor-texto-suave); }
     .em-breve { color: var(--cor-texto-suave); }
-    .secao { margin-top: 2.5rem; }
-    .secao h2 {
-      font-size: 1.1rem;
-      font-family: Georgia, serif;
-      color: var(--cor-categoria);
-      margin: 0 0 1.1rem;
-      padding-bottom: 0.6rem;
-      border-bottom: 2px solid var(--cor-categoria);
-    }
-    .grade {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 1.25rem;
-    }
-    .cartao {
-      display: block;
-      text-decoration: none;
-      color: var(--cor-texto);
-      background: var(--cor-superficie);
-      border: 1px solid var(--cor-borda);
-      border-radius: 14px;
-      overflow: hidden;
-    }
-    .cartao img { width: 100%; aspect-ratio: 3/2; object-fit: cover; display: block; }
-    .cartao-texto { padding: 1.25rem 1.4rem; }
-    .cartao h3 { font-size: 1.05rem; margin: 0 0 0.5rem; font-family: Georgia, serif; }
-    .cartao p { font-size: 0.88rem; color: var(--cor-texto-suave); margin: 0; }
+    .secao + .secao { margin-top: 56px; }
+    .secao .regua { background: var(--cor-categoria); }
+    .secao h2 { font-size: 2rem; line-height: 1.15; margin: 0 0 20px; }
+    .grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 32px 28px; }
+    .cartao { display: block; text-decoration: none; color: var(--cor-texto); }
+    .cartao img { width: 100%; height: auto; aspect-ratio: 3/2; object-fit: cover; display: block; border-radius: 10px; }
+    .cartao h3 { font-size: 1.4rem; line-height: 1.2; margin: 12px 0 8px; }
+    .cartao:hover h3 { text-decoration: underline; }
+    .cartao p { font-size: 0.93rem; color: var(--cor-texto-suave); margin: 0; }
   </style>
 </Layout>

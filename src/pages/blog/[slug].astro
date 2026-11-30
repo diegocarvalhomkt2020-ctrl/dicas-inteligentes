@@ -10,8 +10,6 @@ export function getStaticPaths() {
 }
 
 const { post: p } = Astro.props;
-const corCategoria = p.categoria === 'Educação de consumo' ? '#3a6ea5' : '#e8722c';
-
 const breadcrumbSchema = {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
@@ -47,14 +45,18 @@ const faqSchema = p.faq && p.faq.length > 0 ? {
   <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
   {faqSchema && <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />}
 
-  <nav class="trilha">
-    <a href="/">Início</a> &rsaquo; <a href="/blog/">Blog</a> &rsaquo; {p.titulo}
-  </nav>
+  <header class="faixa-titulo">
+    <div class="coluna coluna-texto">
+      <nav class="trilha" aria-label="Você está em">
+        <a href="/">Início</a> &rsaquo; <a href="/blog/">Blog</a>
+      </nav>
+      <span class="categoria">{p.categoria}</span>
+      <h1>{p.titulo}</h1>
+      <p class="atualizado">Publicado em {new Date(p.dataPublicacao + 'T00:00:00').toLocaleDateString('pt-BR', { day: '2-digit', month: 'long', year: 'numeric' })}{p.dataAtualizacao && ` · Atualizado em ${new Date(p.dataAtualizacao + 'T00:00:00').toLocaleDateString('pt-BR', { day: '2-digit', month: 'long', year: 'numeric' })}`}</p>
+    </div>
+  </header>
 
-  <span class="categoria" style={`color:${corCategoria}`}>{p.categoria}</span>
-  <h1>{p.titulo}</h1>
-  <p class="atualizado">Publicado em {new Date(p.dataPublicacao + 'T00:00:00').toLocaleDateString('pt-BR', { day: '2-digit', month: 'long', year: 'numeric' })}{p.dataAtualizacao && ` · Atualizado em ${new Date(p.dataAtualizacao + 'T00:00:00').toLocaleDateString('pt-BR', { day: '2-digit', month: 'long', year: 'numeric' })}`}</p>
-
+  <article class="coluna coluna-texto">
   {p.imagem && <img class="capa" src={p.imagem} alt={p.titulo} width="800" height="533" />}
 
   <div class="corpo">
@@ -97,62 +99,35 @@ const faqSchema = p.faq && p.faq.length > 0 ? {
   )}
 
   <p class="cta-final"><a href="/blog/">← Ver todos os posts do blog</a></p>
+  </article>
 
   <style>
-    .trilha { font-size: 0.85rem; color: var(--cor-texto-suave); margin-bottom: 1rem; }
-    .trilha a { color: var(--cor-texto-suave); }
-    .categoria {
-      display: inline-block;
-      font-size: 0.7rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--cor-acento);
-      margin-bottom: 0.5rem;
-    }
-    .atualizado { color: var(--cor-texto-suave); font-size: 0.9rem; margin-top: -0.5rem; }
-    .capa { width: 100%; aspect-ratio: 3/2; object-fit: cover; border-radius: 14px; margin: 1.25rem 0 1.75rem; display: block; }
-    .corpo p { margin: 0 0 1.1rem; }
-    .corpo h2 { margin: 1.75rem 0 0.75rem; font-size: 1.25rem; font-family: Georgia, serif; }
-    .corpo ul { padding-left: 1.2rem; margin: 0 0 1.1rem; }
-    .corpo li { margin-bottom: 0.4rem; }
-    .relacionados {
-      margin: 2.5rem 0;
-      padding-top: 1.5rem;
-      border-top: 1px solid var(--cor-borda);
-    }
-    .relacionados h2 { margin: 0 0 1rem; font-size: 1.1rem; font-family: Georgia, serif; }
-    .relacionados-grade {
-      display: grid;
-      gap: 0.9rem;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    }
+    .categoria { display: block; font-size: 0.85rem; font-weight: 700; color: var(--cor-laranja-suave); margin-bottom: 8px; }
+    .capa { width: 100%; height: auto; aspect-ratio: 3/2; object-fit: cover; border-radius: 10px; margin: 0 0 32px; display: block; }
+    .corpo { font-size: 1.06rem; line-height: 1.75; }
+    .corpo p { margin: 0 0 1.2rem; }
+    .corpo h2 { margin: 2.25rem 0 0.75rem; font-size: 1.7rem; line-height: 1.2; }
+    .corpo ul { padding-left: 1.2rem; margin: 0 0 1.2rem; }
+    .corpo li { margin-bottom: 0.5rem; }
+    .corpo li::marker { color: var(--cor-laranja-forte); }
+    .relacionados { margin: 48px 0; }
+    .relacionados h2, .faq h2 { margin: 0 0 16px; font-size: 1.7rem; }
+    .relacionados-grade { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); }
+    /* a cor de cada site vem do dado; escurece um pouco para o texto branco ficar legível */
     .relacionado-card {
       display: block;
-      border: 1px solid var(--cor-borda);
-      border-top: 3px solid var(--cor-card);
-      border-radius: 10px;
-      padding: 0.9rem 1rem;
+      border-radius: 12px;
+      padding: 16px 18px;
       text-decoration: none;
-      color: var(--cor-texto);
-      background: var(--cor-superficie);
+      color: #fff;
+      background: color-mix(in srgb, var(--cor-card) 80%, #000);
     }
-    .relacionado-card strong { display: block; margin-bottom: 0.3rem; color: var(--cor-card); }
-    .relacionado-card span { font-size: 0.85rem; color: var(--cor-texto-suave); }
-    .faq {
-      margin-top: 2.5rem;
-      padding-top: 1.5rem;
-      border-top: 1px solid var(--cor-borda);
-    }
-    .faq h2 { font-family: Georgia, serif; }
-    .faq-item { margin-bottom: 1.25rem; }
-    .faq-item h3 { font-size: 1rem; margin: 0 0 0.35rem; }
+    .relacionado-card strong { display: block; margin-bottom: 4px; }
+    .relacionado-card span { font-size: 0.9rem; }
+    .faq { margin-top: 48px; }
+    .faq-item { background: var(--cor-azul-claro); border-radius: 12px; padding: 18px 20px; margin-bottom: 12px; }
+    .faq-item h3 { font-size: 1.2rem; line-height: 1.3; margin: 0 0 6px; }
     .faq-item p { margin: 0; color: var(--cor-texto-suave); }
-    .cta-final {
-      margin-top: 2.5rem;
-      padding-top: 1.5rem;
-      border-top: 1px solid var(--cor-borda);
-      font-weight: 600;
-    }
+    .cta-final { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--cor-borda); font-weight: 700; }
   </style>
 </Layout>

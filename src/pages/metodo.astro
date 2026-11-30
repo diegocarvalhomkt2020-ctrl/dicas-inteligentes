@@ -12,68 +12,49 @@ const breadcrumbSchema = {
 ---
 <Layout
   title="Como pesquisamos cada produto"
-  description="O passo a passo real por trás de todo comparativo da rede Dicas Inteligentes: de onde vem o preço, a nota e o defeito de cada produto."
+  description="O passo a passo de todo comparativo da rede Dicas Inteligentes: como pesquisamos cada produto e o ponto fraco dele."
 >
-  <p><a href="/">← Início</a></p>
-  <h1>Como pesquisamos cada produto</h1>
-
-  <p>
+  <header class="faixa-titulo">
+    <div class="coluna coluna-texto">
+      <nav class="trilha" aria-label="Você está em"><a href="/">Início</a> &rsaquo; Método</nav>
+      <h1>Como pesquisamos cada produto</h1>
+      <p>
     Isso aqui não é um resumo de marketing, é o passo a passo real de como
     um produto entra (ou não entra) num comparativo da rede. Publicamos
-    porque achamos justo você saber de onde vem cada número antes de
-    confiar nele.
+    porque achamos justo você saber como chegamos em cada recomendação.
   </p>
+    </div>
+  </header>
+
+  <div class="coluna coluna-texto">
 
   <section class="bloco">
-    <h2>1. O preço vem da página de venda, sempre em faixa</h2>
+    <h2>1. Não mostramos preço nem nota</h2>
     <p>
-      Nenhum preço é digitado de memória ou copiado de uma lista antiga.
-      Cada preço vem direto da página do produto na Amazon, no momento da
-      pesquisa. Como o valor sobe e desce com frequência (promoção,
-      variação de vendedor, cupom), guardamos como faixa (`precoMin` a
-      `precoMax`), nunca como número fixo. Um produto que aparece com preço
-      fixo em algum comparativo da rede é bug, não é intenção, e pode ser
-      reportado pelo <a href="/sobre/#contato">contato</a>.
+      O preço muda toda hora, e um valor copiado hoje pode estar errado
+      amanhã. As regras do programa de afiliados da Amazon também não
+      permitem copiar preço, nota ou avaliação de clientes para o site. Por
+      isso o valor e a opinião de quem comprou você confere direto no
+      anúncio. Se algum comparativo da rede mostrar um preço ou uma nota, é
+      erro nosso, e você pode avisar pelo
+      <a href="/sobre/#contato">contato</a>.
     </p>
   </section>
 
   <section class="bloco">
-    <h2>2. A nota é a nota real do produto, ou não aparece</h2>
+    <h2>2. O ponto fraco de cada produto</h2>
     <p>
-      Nota e número de avaliações vêm direto da página do produto. Quando
-      um produto ainda não tem avaliação suficiente pra confiar na nota
-      (poucas avaliações, produto recém-listado), isso aparece de forma
-      explícita no comparativo em vez de mostrar um número que não
-      significa nada ainda. Nenhuma nota é arredondada pra cima, inventada
-      ou "estimada".
+      Todo produto tem um "vale saber". Pra escrevê-lo, pesquisamos o
+      anúncio, a ficha técnica, avisos de recall e reclamações sobre o
+      produto, procurando algo específico: limite de peso, medida, voltagem,
+      montagem difícil, peça frágil. Não inventamos defeito pra parecer
+      "equilibrado". Alguns são só um limite de uso, e o texto deixa isso
+      claro.
     </p>
   </section>
 
   <section class="bloco">
-    <h2>3. O ponto fraco de cada produto, e de onde ele vem</h2>
-    <p>
-      Todo produto tem um "vale saber". Pra escrevê-lo, lemos as avaliações
-      reais de quem comprou, procurando reclamação específica: peça que
-      quebra, vazamento, tamanho diferente do anunciado, dificuldade de
-      montagem, recall registrado. Quando mais de um comprador relata o
-      mesmo problema, isso vira o "vale saber". Quando só uma avaliação
-      traz um problema relevante, ele também pode entrar, e o texto diz que
-      é uma avaliação só.
-    </p>
-    <p>
-      Nem todo "vale saber" é um defeito. Em novembro de 2026 classificamos
-      os 147 produtos dos comparativos: 59 se apoiam em relato de comprador,
-      8 em ficha técnica ou manual do fabricante e 80 em comparação dentro da
-      lista, como ser a opção mais cara ou ter poucas avaliações. Não
-      inventamos defeito pra parecer "equilibrado": sem reclamação, o
-      "vale saber" é uma comparação, e o texto deixa isso claro. A contagem
-      completa está no texto
-      <a href="/blog/o-que-o-defeito-mais-comum-de-cada-categoria-revela/">O defeito de cada categoria, em números</a>.
-    </p>
-  </section>
-
-  <section class="bloco">
-    <h2>4. Cada pilar tem 4 páginas, com função diferente</h2>
+    <h2>3. Cada pilar tem 4 páginas, com função diferente</h2>
     <p>
       Todo assunto comparado (por exemplo "cadeirinha para carro" ou
       "cafeteira elétrica") vira um conjunto de 4 páginas, não uma lista
@@ -81,20 +62,19 @@ const breadcrumbSchema = {
     </p>
     <ul>
       <li><strong>Guia principal</strong>: visão geral com comparativo rápido de todos os produtos pesquisados.</li>
-      <li><strong>Erros comuns</strong>: os erros reais que aparecem nas avaliações de quem comprou errado, pra evitar antes de decidir.</li>
-      <li><strong>Por orçamento</strong>: os mesmos produtos separados por faixa de preço, com um parágrafo explicando o que muda de verdade entre uma faixa e outra (não só reordenar preço).</li>
-      <li><strong>Comparativo top 3</strong>: os 3 produtos mais avaliados lado a lado, com uma análise de qual deles serve melhor pra qual perfil de comprador.</li>
+      <li><strong>Erros comuns</strong>: os erros mais frequentes na compra e no uso, pra evitar antes de decidir.</li>
+      <li><strong>Por orçamento</strong>: os mesmos produtos separados por quanto você quer gastar, sem valores, com um parágrafo sobre o que muda entre um grupo e outro.</li>
+      <li><strong>Comparativo top 3</strong>: três produtos lado a lado, com uma análise de qual serve melhor pra cada perfil. Não é um ranking.</li>
     </ul>
   </section>
 
   <section class="bloco">
-    <h2>5. A voz é sempre direta, nunca de vendedor</h2>
+    <h2>4. A voz é sempre direta, nunca de vendedor</h2>
     <p>
       Nenhum texto da rede usa clichê de venda ("imperdível", "não pode
-      ficar de fora") nem travessão, marca comum de texto gerado sem
-      revisão. A meta é escrever como quem já comprou o produto e está
-      contando pra um amigo o que valeu e o que não valeu a pena, com o
-      defeito incluído.
+      ficar de fora"). A meta é ser direto: o que o produto entrega, para
+      quem serve e qual é o ponto fraco. Não testamos os produtos, e os
+      textos são escritos com apoio de IA.
     </p>
   </section>
 
@@ -103,20 +83,18 @@ const breadcrumbSchema = {
     <a href="/sobre/">Volte pra página Sobre →</a>
   </p>
 
+  </div>
+
   <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
 
   <style>
-    .bloco { margin: 2.25rem 0; }
-    .bloco h2 { font-size: 1.1rem; margin: 0 0 0.6rem; }
-    .bloco p { margin: 0; color: var(--cor-texto-suave); }
+    .bloco { margin: 36px 0; }
+    .bloco h2 { font-size: 1.6rem; line-height: 1.2; margin: 0 0 10px; }
+    .bloco h2::before { content: ''; display: block; width: 44px; height: 5px; border-radius: 3px; background: var(--cor-laranja); margin-bottom: 12px; }
+    .bloco p { margin: 0 0 0.75rem; color: var(--cor-texto-suave); }
     .bloco ul { margin: 0.75rem 0 0; padding-left: 1.2rem; color: var(--cor-texto-suave); }
     .bloco li { margin-bottom: 0.6rem; }
     .bloco li strong { color: var(--cor-texto); }
-    .cta-final {
-      margin-top: 2rem;
-      padding-top: 1.5rem;
-      border-top: 1px solid var(--cor-borda);
-      font-weight: 600;
-    }
+    .cta-final { margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--cor-borda); font-weight: 700; }
   </style>
 </Layout>

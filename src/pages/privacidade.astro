@@ -14,9 +14,15 @@ const breadcrumbSchema = {
   title="Política de Privacidade"
   description="Como a Dicas Inteligentes coleta, usa e protege os dados de quem visita o site, incluindo cookies, anúncios do Google e links de afiliado."
 >
-  <p><a href="/">← Início</a></p>
-  <h1>Política de Privacidade</h1>
-  <p class="atualizado">Atualizado em novembro de 2026</p>
+  <header class="faixa-titulo">
+    <div class="coluna coluna-texto">
+      <nav class="trilha" aria-label="Você está em"><a href="/">Início</a> &rsaquo; Política de Privacidade</nav>
+      <h1>Política de Privacidade</h1>
+      <p class="atualizado">Atualizado em novembro de 2026</p>
+    </div>
+  </header>
+
+  <div class="coluna coluna-texto">
 
   <section class="bloco">
     <h2>Quem somos</h2>
@@ -63,9 +69,10 @@ const breadcrumbSchema = {
   <section class="bloco">
     <h2>Links pra outros sites</h2>
     <p>
-      Esta página existe principalmente pra te direcionar aos sites da
-      rede. Cada um deles participa de programas de afiliados (como Amazon
-      Associados) e tem sua própria política de privacidade.
+      O portal tem links para os sites da rede. Eles participam de
+      programas de afiliados (como Amazon Associados): se você comprar por
+      um desses links, podemos receber comissão, sem custo extra para você.
+      Cada site tem sua própria política de privacidade.
     </p>
   </section>
 
@@ -86,12 +93,17 @@ const breadcrumbSchema = {
     </p>
   </section>
 
+  </div>
+
   <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
 
   <style>
-    .atualizado { color: var(--cor-texto-suave); font-size: 0.9rem; }
-    .bloco { margin: 2rem 0; }
-    .bloco h2 { font-size: 1.1rem; margin: 0 0 0.6rem; }
+    .bloco { margin: 36px 0; }
+    .bloco h2 { font-size: 1.6rem; line-height: 1.2; margin: 0 0 10px; }
+    .bloco h2::before { content: ''; display: block; width: 44px; height: 5px; border-radius: 3px; background: var(--cor-laranja); margin-bottom: 12px; }
     .bloco p { margin: 0 0 0.75rem; color: var(--cor-texto-suave); }
+    .bloco ul { margin: 0.75rem 0 0; padding-left: 1.2rem; color: var(--cor-texto-suave); }
+    .bloco li { margin-bottom: 0.6rem; }
+    .bloco li strong { color: var(--cor-texto); }
   </style>
 </Layout>
